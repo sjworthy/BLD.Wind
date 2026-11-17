@@ -91,7 +91,6 @@ sort(table(cells))
 sampled.locals$cells = cells
 
 # filter out sites in the same cell, choose first locations
-
 sampled.locals.2 = sampled.locals %>%
   group_by(cells) %>% 
   slice(1) %>% 
@@ -213,7 +212,7 @@ range(wind_time, na.rm = TRUE)
 # We need to specify the initial conditions (the starting distribution of the
 # particle mass), the number of iterations, and the simulation mode. As an example,
 # let's start with one unit of particle mass in a single central site and run a 
-# random walk for 900 iterations, recording the distribution of particle mass every
+# random walk for 600 iterations, recording the distribution of particle mass every
 # 100 iterations. Default mode = "pulse", which models the fleeting
 # diffusion of the particle mass that is initially present. Mode = "ratchet" runs
 # a propagating simulation in which local particle mass never declines in any cell
@@ -261,7 +260,6 @@ walk.ratchet %>%
 #### Focus on least_cost_distance ####
 
 # Need to add the original site as one of the sites for BLD
-
 sampled.locals.3 = sampled.locals.2
 sampled.locals.3[443,] = list(39,NA,85,NA,NA,41.711114641962325,-81.17671003653118,NA)
 # 443 sites
@@ -269,7 +267,6 @@ sampled.locals.3[443,] = list(39,NA,85,NA,NA,41.711114641962325,-81.176710036531
 write.csv(sampled.locals.3, file = "./Formatted.Data/sampled.locals.3.csv")
 
 # manually added infection year column to sampled.locals.3 to make sampled.locals.4
-
 sampled.locals.4 = read.csv("Formatted.Data/sampled.locals.4")
 
 # subset for just the LON/LAT columns as a two column matrix of site coordinates
@@ -306,8 +303,6 @@ check_cell_distance(rose.2, sites.3)
 #5--10%: 662 (0.676%)
 #10--25%: 154 (0.158%)
 #25--Inf%: 12 (0.0123%)
-
-
 
 # least_cost_distance() calculates wind travel times between every pair of sites
 # in a user-specified set of locations. It returns an asymmetric matrix in 
@@ -351,10 +346,10 @@ range(wind_time.2, na.rm = TRUE)
 
 
 # BLD is likely to appear at sites that are most accessible by fall wind dispersal
-# from sites that wre already infected that same fall. Comparing whether a site
+# from sites that were already infected that same fall. Comparing whether a site
 # was connected by wind before it became infected.
 
-# For every stie detected in year Y:
+# For every site detected in year Y:
 # Potential source sites are those detected in years < Y
 # compute the wind travel time from each of those previously infected sites
 # Ask whether the site had strong wind connectivity to the infected network before  it became infected
@@ -364,7 +359,7 @@ range(wind_time.2, na.rm = TRUE)
 # number of infected sites reachable within 12 h
 # number reachable within 24 h
 
-# This becomes a discrete-time survival model. EAch site contributed one record per year until infection
+# This becomes a discrete-time survival model. Each site contributed one record per year until infection
 
 # would need to control geographic distance since probably correlated with wind_time
 
